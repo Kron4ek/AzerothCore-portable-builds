@@ -1,0 +1,68 @@
+From 0f077d63d05dfd5062094dc93e0dd25fd73cb932 Mon Sep 17 00:00:00 2001
+From: datrh <tinu@live.be>
+Date: Sun, 6 Dec 2026 13:13:35 +0000
+Subject: [PATCH] fix make error related to mod-playerbots commit fix(bot):
+ migrate cooldowns to SpellHistory (#3095)
+
+---
+ src/MultiBotBridge.cpp | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/MultiBotBridge.cpp b/src/MultiBotBridge.cpp
+index d22f352..084bb4e 100644
+--- a/src/MultiBotBridge.cpp
++++ b/src/MultiBotBridge.cpp
+@@ -2899,7 +2899,7 @@ std::string CastProfessionRecipeTarget(Player* bot, uint32 spellId, Item* target
+     if (bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL) != nullptr)
+         return "CHANNELING";
+ 
+-    if (bot->HasSpellCooldown(spellId))
++    if (bot->GetSpellHistory()->HasCooldown(spellId))
+         return "NOT_READY";
+ 
+     if (!bot->IsStandState())
+@@ -2991,7 +2991,7 @@ std::string CastProfessionRecipe(Player* bot, uint32 spellId)
+     if (bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL) != nullptr)
+         return "CHANNELING";
+ 
+-    if (bot->HasSpellCooldown(spellId))
++    if (bot->GetSpellHistory()->HasCooldown(spellId))
+         return "NOT_READY";
+ 
+     if (!bot->IsStandState())
+@@ -8872,7 +8872,7 @@ void RunInventoryItemUseCommand(
+                                 {
+                                     ObjectGuid const sourceGuid = sourceItem->GetGUID();
+                                     uint32 const beforeCount = sourceItem->GetCount();
+-                                    bool const hadCooldown = bot->HasSpellCooldown(spellId);
++                                    bool const hadCooldown = bot->GetSpellHistory()->HasCooldown(spellId);
+ 
+                                     uint32 const targetMask =
+                                         (spellInfo->Targets & TARGET_FLAG_UNIT) ? TARGET_FLAG_UNIT : TARGET_FLAG_NONE;
+@@ -8887,7 +8887,7 @@ void RunInventoryItemUseCommand(
+ 
+                                     Item* const sourceAfter = bot->GetItemByGuid(sourceGuid);
+                                     bool const consumed = !sourceAfter || sourceAfter->GetCount() < beforeCount;
+-                                    bool const cooldownStarted = !hadCooldown && bot->HasSpellCooldown(spellId);
++                                    bool const cooldownStarted = !hadCooldown && bot->GetSpellHistory()->HasCooldown(spellId);
+                                     bool const castStarted = bot->IsNonMeleeSpellCast(false);
+                                     used = consumed || cooldownStarted || castStarted;
+                                     reason = used ? "OK" : "CAST_FAILED";
+@@ -9562,7 +9562,7 @@ std::string ValidateEnchantTradeContext(Player* requester, Player* bot, uint32 s
+         return "IN_FLIGHT";
+     if (bot->GetCurrentSpell(CURRENT_CHANNELED_SPELL) != nullptr)
+         return "CHANNELING";
+-    if (bot->HasSpellCooldown(spellId))
++    if (bot->GetSpellHistory()->HasCooldown(spellId))
+         return "NOT_READY";
+     if (!bot->IsStandState())
+     {
+@@ -15985,7 +15985,7 @@ bool ApplySpellbookCast(
+         return false;
+     }
+ 
+-    if (bot->HasSpellCooldown(spellId))
++    if (bot->GetSpellHistory()->HasCooldown(spellId))
+     {
+         reason = "NOT_READY";
+         return false;
