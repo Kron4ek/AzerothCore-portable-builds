@@ -90,6 +90,9 @@ if [ ! -d azerothcore-wotlk ]; then
                 git clone "${module}"
             done
 
+            cd mod-multibot-bridge
+            patch -Np1 < "${scriptdir}"/fix-mod-multibot-bridge-compilation.patch
+
             cd "${scriptdir}"
         fi
     else
