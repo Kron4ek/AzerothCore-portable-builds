@@ -1,0 +1,56 @@
+diff --git a/src/AuctionHouseBot.cpp b/src/AuctionHouseBot.cpp
+index 0f5c795..c96d250 100644
+--- a/src/AuctionHouseBot.cpp
++++ b/src/AuctionHouseBot.cpp
+@@ -24,6 +24,7 @@
+ #include "AuctionHouseSearcher.h"
+ #include "Config.h"
+ #include "Player.h"
++#include "WorldConfig.h"
+ #include "WorldSession.h"
+ #include "DatabaseEnv.h"
+ #include "ItemTemplate.h"
+diff --git a/src/AuctionHouseBotScript.cpp b/src/AuctionHouseBotScript.cpp
+index 568efd9..67e4958 100644
+--- a/src/AuctionHouseBotScript.cpp
++++ b/src/AuctionHouseBotScript.cpp
+@@ -5,6 +5,7 @@
+ #include "Chat.h"
+ #include "ScriptMgr.h"
+ #include "AuctionHouseBot.h"
++#include "Config.h"
+ #include "Log.h"
+ #include "Mail.h"
+ #include "Player.h"
+diff --git a/src/AuctionHouseBot.cpp b/src/AuctionHouseBot.cpp
+index c96d250..d573ec7 100644
+--- a/src/AuctionHouseBot.cpp
++++ b/src/AuctionHouseBot.cpp
+@@ -23,6 +23,7 @@
+ #include "AuctionHouseBot.h"
+ #include "AuctionHouseSearcher.h"
+ #include "Config.h"
++#include "DBCStores.h"
+ #include "Player.h"
+ #include "WorldConfig.h"
+ #include "WorldSession.h"
+@@ -30,6 +31,7 @@
+ #include "ItemTemplate.h"
+ #include "SharedDefines.h"
+ #include "SpellMgr.h"
++#include "SpellInfo.h"
+ #include <cmath>
+ 
+ #include <set>
+diff --git a/src/AuctionHouseBot.cpp b/src/AuctionHouseBot.cpp
+index d573ec7..afe0794 100644
+--- a/src/AuctionHouseBot.cpp
++++ b/src/AuctionHouseBot.cpp
+@@ -25,6 +25,7 @@
+ #include "Config.h"
+ #include "DBCStores.h"
+ #include "Player.h"
++#include "World.h"
+ #include "WorldConfig.h"
+ #include "WorldSession.h"
+ #include "DatabaseEnv.h"

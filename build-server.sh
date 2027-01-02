@@ -90,6 +90,11 @@ if [ ! -d azerothcore-wotlk ]; then
                 git clone "${module}"
             done
 
+            if [ "${BUILD_WITHOUT_MODULES}" != "true" ]; then
+                cd mod-ah-bot-plus
+                patch -Np1 < "${scriptdir}"/fix-mod-ah-bot-plus-compilation.patch
+            fi
+
             cd "${scriptdir}"
         fi
 
