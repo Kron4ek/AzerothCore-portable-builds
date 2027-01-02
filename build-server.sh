@@ -24,7 +24,7 @@ export scriptdir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 
 mysql_server="https://dev.mysql.com/get/Downloads/MySQL-9.7/mysql-9.7.4-linux-glibc2.28-x86_64-minimal.tar.xz"
 game_data="https://github.com/Kron4ek/AzerothCore-portable-builds/releases/download/data/data.7z"
-azerothcore_repo="https://github.com/Grimfeather/azerothcore-wotlk.git"
+azerothcore_repo="https://github.com/mod-playerbots/azerothcore-wotlk.git"
 azerothcore_repo_orig="https://github.com/azerothcore/azerothcore-wotlk.git"
 
 modules_list=(https://github.com/mod-playerbots/mod-playerbots.git
@@ -92,6 +92,10 @@ if [ ! -d azerothcore-wotlk ]; then
 
             cd "${scriptdir}"
         fi
+
+        cd "${scriptdir}"/azerothcore-wotlk
+        patch -Np1 < cd "${scriptdir}"/core-fixes-for-individual-progression.patch
+        cd "${scriptdir}"
     else
         echo "Failed to clone azerothcore repo"
         exit 1
