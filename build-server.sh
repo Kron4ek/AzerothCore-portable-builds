@@ -93,6 +93,9 @@ if [ ! -d azerothcore-wotlk ]; then
             if [ "${BUILD_WITHOUT_MODULES}" != "true" ]; then
                 cd mod-ah-bot-plus
                 patch -Np1 < "${scriptdir}"/fix-mod-ah-bot-plus-compilation.patch
+
+				cd ../mod-ale
+				git checkout 1e15a07c6d5b58251445212437bafa51d678e2ff
             fi
 
             cd "${scriptdir}"
