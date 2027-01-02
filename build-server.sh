@@ -94,7 +94,7 @@ if [ ! -d azerothcore-wotlk ]; then
         fi
 
         cd "${scriptdir}"/azerothcore-wotlk
-        patch -Np1 < cd "${scriptdir}"/core-fixes-for-individual-progression.patch
+        patch -Np1 < "${scriptdir}"/core-fixes-for-individual-progression.patch
         cd "${scriptdir}"
     else
         echo "Failed to clone azerothcore repo"
