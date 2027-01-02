@@ -1,0 +1,86 @@
+diff --git a/src/LuaEngine/LuaFunctions.cpp b/src/LuaEngine/LuaFunctions.cpp
+index 2c9c4a9..11d8de7 100644
+--- a/src/LuaEngine/LuaFunctions.cpp
++++ b/src/LuaEngine/LuaFunctions.cpp
+@@ -967,7 +967,6 @@ ALERegister<PlayerbotAI> PlayerbotAIMethods[] =
+     { "GetInventoryItemsCount", &LuaPlayerBotAI::GetInventoryItemsCount },
+     { "HasItemInInventory", &LuaPlayerBotAI::HasItemInInventory },
+     { "FindPoison", &LuaPlayerBotAI::FindPoison },
+-    { "FindAmmo", &LuaPlayerBotAI::FindAmmo },
+     { "FindBandage", &LuaPlayerBotAI::FindBandage },
+     { "FindOpenableItem", &LuaPlayerBotAI::FindOpenableItem },
+     { "FindLockedItem", &LuaPlayerBotAI::FindLockedItem },
+@@ -1078,7 +1077,6 @@ ALERegister<RandomPlayerbotMgr> RandomPlayerbotMgrMethods[] =
+     { "GetActivityPercentage", &LuaRandomPlayerBotMgr::GetActivityPercentage },
+     { "SetActivityPercentage", &LuaRandomPlayerBotMgr::SetActivityPercentage },
+     { "GetTeamClassIdx", &LuaRandomPlayerBotMgr::GetTeamClassIdx },
+-    { "IsAccountType", &LuaRandomPlayerBotMgr::IsAccountType },
+     { "AssignAccountTypes", &LuaRandomPlayerBotMgr::AssignAccountTypes },
+     { "PrepareAddclassCache", &LuaRandomPlayerBotMgr::PrepareAddclassCache },
+     { "LoadBattleMastersCache", &LuaRandomPlayerBotMgr::LoadBattleMastersCache },
+diff --git a/src/LuaEngine/methods/Playerbots/PlayerBotAIMethods.h b/src/LuaEngine/methods/Playerbots/PlayerBotAIMethods.h
+index 538b7d5..6b3c3e1 100644
+--- a/src/LuaEngine/methods/Playerbots/PlayerBotAIMethods.h
++++ b/src/LuaEngine/methods/Playerbots/PlayerBotAIMethods.h
+@@ -1154,17 +1154,6 @@ namespace LuaPlayerBotAI
+         return 1;
+     }
+ 
+-    /**
+-     * Returns the ammo the bot would use, or `nil`.
+-     *
+-     * @return [Item] ammo
+-     */
+-    int FindAmmo(lua_State* L, PlayerbotAI* botAI)
+-    {
+-        ALE::Push(L, botAI->FindAmmo());
+-        return 1;
+-    }
+-
+     /**
+      * Returns the bandage the bot would use, or `nil`.
+      *
+@@ -1919,15 +1908,13 @@ namespace LuaPlayerBotAI
+      * Returns `true` if the bot can dispel the given spell.
+      *
+      * @param [SpellInfo] spellInfo
+-     * @param uint32 dispelType
+      * @return bool canDispel
+      */
+     int CanDispel(lua_State* L, PlayerbotAI* botAI)
+     {
+         SpellInfo const* spellInfo = ALE::CHECKOBJ<SpellInfo>(L, 2);
+-        uint32 dispelType = ALE::CHECKVAL<uint32>(L, 3);
+ 
+-        ALE::Push(L, botAI->canDispel(spellInfo, dispelType));
++        ALE::Push(L, botAI->canDispel(spellInfo));
+         return 1;
+     }
+ 
+diff --git a/src/LuaEngine/methods/Playerbots/RandomPlayerBotMgrMethods.h b/src/LuaEngine/methods/Playerbots/RandomPlayerBotMgrMethods.h
+index 07e8ad2..e06b11a 100644
+--- a/src/LuaEngine/methods/Playerbots/RandomPlayerBotMgrMethods.h
++++ b/src/LuaEngine/methods/Playerbots/RandomPlayerBotMgrMethods.h
+@@ -589,22 +589,6 @@ namespace LuaRandomPlayerBotMgr
+         return 1;
+     }
+ 
+-    /**
+-     * Returns `true` if the given account is of the given playerbot account type.
+-     *
+-     * @param uint32 accountId
+-     * @param uint8 accountType
+-     * @return bool isAccountType
+-     */
+-    int IsAccountType(lua_State* L, RandomPlayerbotMgr* mgr)
+-    {
+-        uint32 accountId = ALE::CHECKVAL<uint32>(L, 2);
+-        uint8 accountType = ALE::CHECKVAL<uint8>(L, 3);
+-
+-        ALE::Push(L, mgr->IsAccountType(accountId, accountType));
+-        return 1;
+-    }
+-
+     /**
+      * Assigns the playerbot account types to every bot account.
+      */

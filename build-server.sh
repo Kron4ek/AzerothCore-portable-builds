@@ -96,6 +96,7 @@ if [ ! -d azerothcore-wotlk ]; then
 
 				cd ../mod-ale
 				git checkout 1e15a07c6d5b58251445212437bafa51d678e2ff
+				patch -Np1 < "${scriptdir}"/fix-mod-ale-compilation.patch
             fi
 
             cd "${scriptdir}"
